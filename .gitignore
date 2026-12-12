@@ -110,6 +110,6 @@ terraform.tfvars
 serviceAccountKey.json
 auth.controller.js
 *.txt
-docs/
+/docs/
 
 
