@@ -1,114 +1,35 @@
-# =====================================
-# Environment Variables & Secrets
-# =====================================
-.env
-.env.*
-!.env.example
-!.env.sample
 
-# API Keys and Credentials
-*.pem
-*.key
-secrets/
-credentials/
-service-account*.json
-
-# =====================================
-# Node.js Dependencies
-# =====================================
+# Dependencies
 node_modules/
 **/node_modules/
 
-# Package Manager Debug Logs
-npm-debug.log*
-yarn-debug.log*
-pnpm-debug.log*
-lerna-debug.log*
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+serviceAccountKey.json
+**/serviceAccountKey.json
 
-# =====================================
-# Build Files
-# =====================================
+# Build outputs
 dist/
-**/dist/
 build/
-**/build/
+coverage/
 
-# =====================================
-# Backend & Frontend Logs
-# =====================================
-logs/
+# Logs
 *.log
-log/
 npm-debug.log*
 
-# =====================================
-# Python (If Used)
-# =====================================
-__pycache__/
-*.py[cod]
-*$py.class
-.venv/
-venv/
-env/
-ENV/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-
-# =====================================
-# Testing & Coverage
-# =====================================
-coverage/
-.nyc_output/
-
-# =====================================
-# Docker
-# =====================================
-docker-compose.override.yml
-
-# =====================================
-# Database & Cache
-# =====================================
-*.sqlite
-*.sqlite3
-dump.rdb
-*.dump
-
-# =====================================
-# Operating System Files
-# =====================================
+# Operating system
 .DS_Store
 Thumbs.db
-desktop.ini
 
-# =====================================
-# IDE & Editor Settings
-# =====================================
+# IDE
 .vscode/
 .idea/
-*.sublime-workspace
 
-# =====================================
-# Temporary Files
-# =====================================
-*.tmp
-*.temp
-*.swp
-*.bak
-.cache/
-.temp/
-
-# =====================================
-# Deployment & Infrastructure
-# =====================================
-.terraform/
-*.tfstate
-*.tfstate.*
-terraform.tfvars
-
-#----- some more
-serviceAccountKey.json
-auth.controller.js
+# Temporary files
+tmp/
+temp/
 *.txt
 /docs/
 
