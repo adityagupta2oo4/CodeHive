@@ -1,17 +1,40 @@
-import express from "express"
-import dotenv from "dotenv"
-import { connectDb } from "./config/db.js"
-dotenv.config()
+import "dotenv/config";
 
-const port = process.env.PORT || 8001
+import express from "express";
+import cookieParser from "cookie-parser";
 
-const app = express()
+import { connectDb } from "./config/db.js";
+import router from "./routes/auth.route.js";
 
-app.get("/" , (req,res)=>{
-    res.json({"message":"hello from auth"})
-})
-app.listen(port,()=>{
-    connectDb()
-    console.log(`gateway started at ${port}`)
-})
+const app = express();
+const port = process.env.PORT || 8001;
+
+app.use(express.json());
+app.use(cookieParser());
+
+app.use("/",router);
+
+app.get("/",(req,res)=>{
+    res.status(200).json({
+        message: "Hello from CodeHive Auth Service"
+    });
+});
+
+const startServer = async ()=>{
+    try{
+
+        await connectDb();
+
+        app.listen(port, "0.0.0.0", ()=>{
+            console.log(`Auth service started at port: ${port}`);
+        })
+
+    }
+    catch(error){
+        console.error("Auth service load failed: ",error.message);
+        process.exit(1);
+    }
+}
+
+startServer();
 

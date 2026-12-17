@@ -25,6 +25,11 @@ const userSchema = new mongoose.Schema({
         type : String,
         default: ""
     },
+    credits:{
+        type: Number,
+        default:100,
+        min:0
+    },
 },
 
 {
